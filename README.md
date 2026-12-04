@@ -2,7 +2,7 @@
 
 A locker you open by cracking a colour code. It plays Mastermind with real coloured pieces: a Raspberry Pi reads the four pieces you place, scores each guess with LEDs, and opens the lock when the code is right.
 
-I wrote this game program for the locker my team of four built in Mechatronics 1 at Reykjavik University (autumn 2025). The first two commits come from our course repository and keep their original dates (27 October 2025).
+I wrote this game program for the locker my team of four built in Mechatronics 1 at Reykjavik University (Nov 2025). The first two commits come from our course repository and keep their original dates (27 October 2025).
 
 ## How it plays
 
