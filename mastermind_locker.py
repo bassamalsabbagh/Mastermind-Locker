@@ -247,14 +247,11 @@ history_notice = ""
 def refresh_history():
     header = "Mastermind"
     if history_notice:
-        header += f"
-Note: {history_notice}"
+        header += f"\nNote: {history_notice}"
     lines = []
     for i, (g, rp, rc) in enumerate(history[-CONFIG["HISTORY_LINES"]:], start=max(1, len(history) - CONFIG["HISTORY_LINES"] + 1)):
         lines.append(f"{i:02d}: {' '.join(x[0] for x in g)}  (P{rp}+C{rc})")
-    show(oled_history, header + "
-" + "
-".join(lines))
+    show(oled_history, header + "\n" + "\n".join(lines))
 
 
 def set_all_feedback_off():
@@ -286,8 +283,7 @@ def close_lock():
 
 def unlock_then_relock():
     # Temporary open for maintenance
-    show(oled_current, "UNLOCKED!
-Opening…")
+    show(oled_current, "UNLOCKED!\nOpening…")
     if CONFIG["LOCK_DRIVER"].upper() == "SERVO":
         SERVO.write(CONFIG["OPEN_ANGLE"])
         time.sleep(CONFIG["UNLOCK_SECONDS"])
@@ -307,10 +303,7 @@ def diagnostics():
     Hold BOTH buttons at boot for ~2s to enter this mode.
     Hold RESET for ~2s to exit.
     """
-    show(oled_current, "Diagnostics
-Hold RESET 5s to exit
-SELECT lights green LEDs
-RESET lights yellow LEDs")
+    show(oled_current, "Diagnostics\nHold RESET 5s to exit\nSELECT lights green LEDs\nRESET lights yellow LEDs")
 
     # LED chase
     for _ in range(2):
@@ -321,10 +314,7 @@ RESET lights yellow LEDs")
     while True:
         sel = BTN_SELECT.raw()
         rst = BTN_RESET.raw()
-        show(oled_history, f"BTN live
-SELECT: {'DOWN' if sel else 'UP'}
-RESET: {'DOWN' if rst else 'UP'}
-Debounce: {CONFIG['DEBOUNCE_MS']}ms")
+        show(oled_history, f"BTN live\nSELECT: {'DOWN' if sel else 'UP'}\nRESET: {'DOWN' if rst else 'UP'}\nDebounce: {CONFIG['DEBOUNCE_MS']}ms")
         # Mirror to feedback LEDs: SELECT lights green bar, RESET lights yellow bar
         for i, pin in enumerate(CONFIG["LED_RIGHT_POS"]):
             GPIO.output(pin, GPIO.HIGH if sel and i < 4 else GPIO.LOW)
@@ -347,10 +337,7 @@ def game_loop():
     code = make_code()
     print("Secret code:", code)
 
-    show(oled_current, "Place 4 colors
-Press SELECT to check
-RESET = delete
-BOTH = new game")
+    show(oled_current, "Place 4 colors\nPress SELECT to check\nRESET = delete\nBOTH = new game")
     refresh_history()
 
     last_colors = ["BLACK"] * CONFIG["CODE_LENGTH"]
@@ -363,8 +350,7 @@ BOTH = new game")
             return  # start new game
         # Maintenance override: hold SELECT 5s (only when door is closed)
         if not DOOR_OPEN and BTN_SELECT.is_held(5.0):
-            show(oled_current, "MAINTENANCE
-Unlocking…")
+            show(oled_current, "MAINTENANCE\nUnlocking…")
             unlock_then_relock()
             time.sleep(1.0)
 
@@ -410,9 +396,7 @@ Unlocking…")
                 set_all_feedback_off()
                 show(oled_history, "You won! 🎉")
                 open_lock()
-                show(oled_current, "Door OPEN
-Hold BOTH 5s to close
-Then new game")
+                show(oled_current, "Door OPEN\nHold BOTH 5s to close\nThen new game")
                 # Wait until BOTH are held 5s to close
                 hold_start = None
                 while True:
