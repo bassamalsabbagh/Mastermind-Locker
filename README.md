@@ -4,6 +4,8 @@ A locker you open by cracking a colour code. It plays Mastermind with real colou
 
 I wrote this game program for the locker my team of four built in Mechatronics 1 at Reykjavik University (Nov 2025). The first two commits come from our course repository and keep their original dates (27 October 2025).
 
+This is that 27 October version. The finished locker changed a few things after it: 10 attempts instead of 12, one screen that shows only the last guess, and a geared DC motor on the latch in place of the servo.
+
 ## How it plays
 
 - Place four pieces (red, blue, green or yellow) and press **SELECT** to check the guess.
